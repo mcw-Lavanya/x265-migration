@@ -1,0 +1,14 @@
+PR #33
+
+Title: json11.cpp: Include cstdint
+
+Description:
+Fixes:
+
+json11.cpp:101:32: error: 'uint8\_t' does not name a type
+
+This work was sponsored by GOVCERT.LU.
+
+Signed-off-by: Leon Anavi [leon.anavi@konsulko.com](mailto:leon.anavi@konsulko.com)
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/33
