@@ -1,0 +1,10 @@
+PR #3
+
+Title: Fixes a typo in presets.rst
+
+Description:
+Fixes a typo in presets.rst
+
+'sacrafice' to 'sacrifice'
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/3
