@@ -1,0 +1,39 @@
+PR #26
+
+Title: Arm build fixes
+
+Description:
+* CMakeLists.txt: do not force compiler flags for ARM
+
+    The compiler flags enforced by CMakeLists.txt can be problematic:
+
+
+
+    * When CROSS\_COMPILE\_ARM is set, one is not necessarily building for armv6 with soft float-abi: one may be using ARMv7 with hard float
+    * When CROSS\_COMPILE\_ARM is not set, forcing -mfloat-abi=hard is similarly wrong
+    
+
+    Those compiler flags should be passed by the user depending on the exact target platform.
+
+
+
+    Inspired from https://gitweb.gentoo.org/repo/gentoo.git/tree/media-libs/x265/files/arm-r1.patch.
+
+
+
+    Signed-off-by: Thomas Petazzoni [thomas.petazzoni@bootlin.com](mailto:thomas.petazzoni@bootlin.com)
+
+
+* source/CMakeLists.txt: allow setting CPU\_HAS\_NEON when CROSS\_COMPILE\_ARM
+
+    The logic in source/cmake/FindNeon.cmake is not appropriate for cross-compilation scenarios, so in order to allow cross-compiling for ARM, CROSS\_COMPILE\_ARM needs to be defined. However that currently doesn't allow the enabling of NEON support, so let's allow the user to manually set CPU\_HAS\_NEON in this case.
+
+
+
+    Signed-off-by: Thomas Petazzoni [thomas.petazzoni@bootlin.com](mailto:thomas.petazzoni@bootlin.com)
+
+
+
+‌
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/26
