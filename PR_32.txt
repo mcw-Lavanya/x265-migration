@@ -1,0 +1,12 @@
+PR #32
+
+Title: fix: symbol not defined on not ELF
+
+Description:
+nasm throws errors on macOS, because the format is not ELF.
+
+fixes [https://bitbucket.org/multicoreware/x265_git/issues/978/](https://bitbucket.org/multicoreware/x265_git/issues/978/){: data-inline-card='' }
+
+There’s another part of the code that uses the same `#if`, which means this issue has already been known. I guess the dev that added the commit that broke the build on macOS didn’t know about it.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/32
