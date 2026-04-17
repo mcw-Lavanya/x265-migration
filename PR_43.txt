@@ -1,0 +1,10 @@
+PR #43
+
+Title: CMake: verify the Neon/SVE compiler flags can be used
+
+Description:
+Otherwise we can't compile the matching files if the toolchain doesn’t support these flags.
+
+‌
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/43
