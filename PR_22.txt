@@ -1,0 +1,40 @@
+PR #22
+
+Title: SVE/SVE2 implementations of saoCuStatsE0,1,2,3
+
+Description:
+This commit includes 16 implementations of `saoCuStatsE*`. I tried to implemented it such that as little code was repeated as possible while at the same time making no compromises on performance. I tested these changes with GCC 11.4 and found that the performance of `saoCuStatsE0` was within 1% of a pure assembly implementation.
+
+```
+on a system with SVE:
+$ test/TestBench | grep sao
+          saoCuStatsE0 |        1.80x |          25164.21 |      45243.09
+          saoCuStatsE1 |        2.39x |          23313.92 |      55603.95
+          saoCuStatsE2 |        2.30x |          24293.23 |      55797.51
+          saoCuStatsE3 |        2.32x |          24180.56 |      56066.22
+
+on a system with SVE, HIGH_BIT_DEPTH
+$ test/TestBench | grep sao
+          saoCuStatsE0 |        1.45x |          30919.65 |      44925.11
+          saoCuStatsE1 |        1.98x |          30344.23 |      60204.61
+          saoCuStatsE2 |        2.08x |          29055.10 |      60403.66
+          saoCuStatsE3 |        2.08x |          29063.05 |      60508.60
+
+on a system with SVE2:
+$ test/TestBench | grep sao
+          saoCuStatsE0 |        1.75x |          20712.93 |      36151.36
+          saoCuStatsE1 |        2.52x |          18245.74 |      45910.89
+          saoCuStatsE2 |        2.45x |          18843.04 |      46116.81
+          saoCuStatsE3 |        2.50x |          18803.61 |      46987.54
+
+on a system with SVE2, HIGH_BIT_DEPTH
+$ test/TestBench | grep sao
+          saoCuStatsE0 |        1.30x |          28038.54 |      36383.85
+          saoCuStatsE1 |        1.76x |          26874.80 |      47306.17
+          saoCuStatsE2 |        1.79x |          26224.23 |      47003.20
+          saoCuStatsE3 |        1.82x |          25903.41 |      47210.10
+```
+
+Thank you for reviewing my change!
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/22
