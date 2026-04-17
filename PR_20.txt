@@ -1,0 +1,8 @@
+PR #20
+
+Title: use the CMake  method of detecting g++ version
+
+Description:
+Otherwise ccache does not work
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/20
