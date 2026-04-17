@@ -1,0 +1,8 @@
+PR #37
+
+Title: pkgconfig: Make all libs public if static build
+
+Description:
+If x265 is built as a static library, an application which tries to build with it using pkg-config may fail to link correctly as the pc file lists its required libraries in Libraries.private. The application has no way of knowing that it needs to link against these libraries, so the build fails. To fix this, the required libraries should be listed in the public Libraries section if a static build is requested. This is the same approach as used by ffmpeg, x264, and all Meson projects which use the built-in pc file generator.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/37
