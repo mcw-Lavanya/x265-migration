@@ -1,0 +1,103 @@
+PR #23
+
+Title: Refactoring to enable AArch64 Optimisations
+
+Description:
+This PR performs some refactoring/fixes to enable future AArch64 optimisations. Thanks for reviewing!
+
+* AArch64: Fix costCoeffNxN test on Apple Silicon
+
+    The assembly routine x265\_costCoeffNxN\_neon is buggy and produces an incorrect result on Apple Silicon, causing the pixel testbench to fail on these platforms.
+
+
+
+    x265\_costCoeffNxN assumes that parameter `int subPosBase`, the second parameter of type `int` passed on the stack, is at position `sp + 8`; this assumption is consistent with the AArch64 PCS, as arguments smaller than 8 bytes are widened to 8 bytes \(aapcs64 6.8.2 C.16\). However arm64e diverges from AAPCS64: 'Function arguments may consume slots on the stack that are not multiples of 8 bytes'.
+
+
+* Arm: Use local labels for assembly routine loops
+
+    Amend loop labels in Arm & AArch64 assembly files to start with `.Loop` instead of `.loop`, as the GNU assembler prefix for local labels is `.L`. This improves the output of tools like perf and gdb, as code under loop labels are correctly attributed to their containing routine.
+
+
+* AArch64: Refactor cross-compilation toolchains
+
+    The existing Cross Compilation toolchain for aarch64-linux uses environment variables to optionally specify a different cross-compiler, which are then used to set CMake variables.
+
+
+
+    Refactor toolchains using CMake options \(boolean cache variables\), so that these can be set directly when running CMake to configure the project.
+
+
+
+    Remove the hard-coded version from the aarch64-darwin toolchain, and add the option to allow overriding this default, for example in order to use a specific gcc version. Note that by removing the version, gcc/g\+\+ will invoke clang/clang\+\+ on Darwin systems by default.
+
+
+
+    Update README to reflect this change, as well as to provide some additional details regarding the use of toolchain files.
+
+
+* AArch64: Refactor cross-compilation options
+
+    The existing Cross Compilation toolchains for AArch64 use environment variables to specify optional features, such as SVE/SVE2, which are then used to set CMake variables.
+
+
+
+    Refactor this using CMake options \(boolean cache variables\), so that these can be set directly when running CMake to configure the project. As the options are defined in the top-level CMakeLists file the duplication between cross-compilation toolchain files is reduced.
+
+
+* AArch64: Add Clang cross toolchain for AArch64
+
+    Add a clang-specific cross-compilation toolchain for AArch64.
+
+
+
+    A separate toolchain is needed as we cannot simply set CMAKE\_C\_COMPILER to clang - it requires specifying the target triple using the --target flag.
+
+
+* AArch64: Don't pass -mstackrealign option
+
+    With the compiler option `-mstackrealign`, Clang emits function prologue and epilogue instructions to create and then restore a frame record, even when not necessary.
+
+
+
+    Omit this option when building for AArch64 as it is unnecessary.
+
+
+* AArch64: Fix sad\_x4\_neon for X265\_DEPTH > 10
+
+    Fix sad\_x4\_neon overflow for block widths greater than 32 when HIGH\_BIT\_DEPTH=1 and X265\_DEPTH > 10.
+
+
+* Fix typo in intrinsics setup function declaration
+* AArch64: Remove unused function declaration
+
+    primitives.h contains a declaration for an AArch64 specific setup function that was added as a temporary workaround in bc5837389, and subsequently removed in 32b08c771. This patch cleans up the now unused declaration which was left over.
+
+
+* AArch64: Separate setup of optimized primitives
+
+    Currently the intrinsics-based optimized primitives for AArch64 are setup at the start of setupAssemblyPrimitives, rather than in the separate, intrinsics-specific function. As this same combined setup function is used when setting up the tests, only a specific subset of intrinsics primitives are tested in testbench.cpp.
+
+
+
+    This patch moves the setup for AArch64 intrinsics implementations to setupIntrinsicPrimitives, and enables separate testing for intrinsics primitives. This change does not alter the function table produced in x265\_setup\_primitives\(\), as the intrinsics primitives are still setup prior to the ASM primitives.
+
+
+* AArch64: Remove explicit use of Neon functions from C
+
+    Remove references to Neon primitives in source/common/pixel.cpp. The correct AArch64 optimised primitives are enabled in architecture specific files, so these do not belong here.
+
+
+
+    This also serves to enable compilation when X265\_NS is changed by removing hard-coded function prefixes.
+
+
+* AArch64: Use PFX macro for all assembly functions
+
+    Use the PFX macro to wrap all AArch64 function declarations and definitions, instead of hardcoding the prefix as `x265_`, to fix compilation when X265\_NS is changed.
+
+
+
+‌
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/23
