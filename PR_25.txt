@@ -1,0 +1,19 @@
+PR #25
+
+Title: Unbounded copy to stack buffer
+
+Description:
+* Limit buffer size operation for unsafe sprintf\(\) calls
+
+    This function does not impose any size limitation to what it writes to, which may lead to stack buffer overflows if there is no validation on the size of the input. Use snprintf\(\) instead.
+
+
+* Limit buffer size operation for unsafe sscanf\(\) calls
+
+    This function does not impose any size limitation to what it writes to, which may lead to stack buffer overflows if there is no validation on the size of the input. Use format modifiers to read the largest possible value held by buffers instead.
+
+
+
+‌
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/25
