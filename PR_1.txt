@@ -1,0 +1,15 @@
+PR #1
+
+Title: Fixes some URLs
+
+Description:
+Fixes some URLs
+
+1. '.org' to '.io' in documentation URL
+2. 'http' to 'https' in documentation, wiki & email URLs
+3. Redirection issue with wiki & GPL URLs
+4. Adds '\_git' to issue URL
+
+‌
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/1
