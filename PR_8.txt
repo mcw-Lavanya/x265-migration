@@ -1,0 +1,29 @@
+PR #8
+
+Title: Fix *BSD build
+
+Description:
+From OpenBSD, but also seen on FreeBSD.
+
+\[ 63%\] Building CXX object common/CMakeFiles/common.dir/ringmem.cpp.o  
+/home/brad/tmp/x265\_git/source/common/ringmem.cpp:163:27: error: use of undeclared identifier 'S\_IRUSR'  
+mode\_t mode = S\_IRUSR | S\_IWUSR | S\_IRGRP | S\_IWGRP | S\_IROTH | S\_IWOTH;  
+^  
+/home/brad/tmp/x265\_git/source/common/ringmem.cpp:163:37: error: use of undeclared identifier 'S\_IWUSR'  
+mode\_t mode = S\_IRUSR | S\_IWUSR | S\_IRGRP | S\_IWGRP | S\_IROTH | S\_IWOTH;  
+^  
+/home/brad/tmp/x265\_git/source/common/ringmem.cpp:163:47: error: use of undeclared identifier 'S\_IRGRP'  
+mode\_t mode = S\_IRUSR | S\_IWUSR | S\_IRGRP | S\_IWGRP | S\_IROTH | S\_IWOTH;  
+^  
+/home/brad/tmp/x265\_git/source/common/ringmem.cpp:163:57: error: use of undeclared identifier 'S\_IWGRP'  
+mode\_t mode = S\_IRUSR | S\_IWUSR | S\_IRGRP | S\_IWGRP | S\_IROTH | S\_IWOTH;  
+^  
+/home/brad/tmp/x265\_git/source/common/ringmem.cpp:163:67: error: use of undeclared identifier 'S\_IROTH'  
+mode\_t mode = S\_IRUSR | S\_IWUSR | S\_IRGRP | S\_IWGRP | S\_IROTH | S\_IWOTH;  
+^  
+/home/brad/tmp/x265\_git/source/common/ringmem.cpp:163:77: error: use of undeclared identifier 'S\_IWOTH'  
+mode\_t mode = S\_IRUSR | S\_IWUSR | S\_IRGRP | S\_IWGRP | S\_IROTH | S\_IWOTH;  
+^  
+6 errors generated.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/8
