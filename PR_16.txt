@@ -1,0 +1,8 @@
+PR #16
+
+Title: threadpool: disable group affinity in UWP builds
+
+Description:
+GetNumaNodeProcessorMaskEx\(\) is not allowed in any UWP builds.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/16
