@@ -1,0 +1,18 @@
+PR #45
+
+Title: CMake: allow -lpthread in the pkg-config file
+
+Description:
+If it was used with -lpthread \(instead of a -pthread flag for example\) it should be in the pkg-config file.
+
+It is not coming from `CMAKE_CXX_IMPLICIT_LINK_LIBRARIES` but added in `PLATFORM_LIBS` when necessary.
+
+The cleaner way to use threading library should be with CMake's FindThread [1]() anyway.
+
+---
+
+1. https://cmake.org/cmake/help/latest/module/FindThreads.html [↩]()
+
+‌
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/45
