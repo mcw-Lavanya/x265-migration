@@ -1,0 +1,8 @@
+PR #46
+
+Title: CMake: also use the -arch flag when cross-compiling arm64 for Apple
+
+Description:
+Missing from 51ae8e922bcc4586ad4710812072289af91492a8. It's possible to cross-compile from x86\_64 to arm64.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/46
