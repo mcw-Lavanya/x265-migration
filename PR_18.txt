@@ -1,0 +1,14 @@
+PR #18
+
+Title: Fix downversioning of _WIN32_WINNT
+
+Description:
+Forcing the \_WIN32\_WINNT when the environment is already forcing a value results in a lot of warning.
+
+If the user compiles for a higher version of Windows, we don't need to force compilation for Win7.
+
+‌
+
+The default \_WIN32\_WINNT nowadays is Windows 10.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/18
