@@ -1,0 +1,8 @@
+PR #29
+
+Title: Fix constant UUID for SEI Userdata Unregistered
+
+Description:
+When adding SEI Userdata Unregistered with x265pic.userSEI and payload type 5 then the first 16 bytes of the provided payload must be an UUID. However the encoder always prepends its own UUID \(x265's identifying GUID\) to the payload, shadowing the payload's individual UUID.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/29
