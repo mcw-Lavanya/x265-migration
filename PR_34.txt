@@ -1,0 +1,12 @@
+PR #34
+
+Title: feat(build): add support for CMake <3.2
+
+Description:
+The build of x265 fails on distros containing CMake < 3.2 when `git_repositorychangeset` is shorter than 9 bytes. [SUBSTRING](https://cmake.org/cmake/help/latest/command/string.html#substring) tolerates this syntax in CMake 3.2 and above.
+
+‌
+
+See [https://github.com/tvheadend/tvheadend/pull/1797#issuecomment-2869611972](https://github.com/tvheadend/tvheadend/pull/1797#issuecomment-2869611972){: data-inline-card='' }  for reference.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/34
