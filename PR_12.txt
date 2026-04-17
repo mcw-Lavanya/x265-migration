@@ -1,0 +1,9 @@
+PR #12
+
+Title: Added subsection markers for text indicating it applies to multiple options below. I likely have missed some additional cases.
+
+Description:
+Added subsection markers for text indicating it applies to multiple options below. I likely have missed some additional cases.
+(cli.rst edited online with Bitbucket)
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/12
