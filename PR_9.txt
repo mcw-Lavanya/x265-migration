@@ -1,0 +1,10 @@
+PR #9
+
+Title: temporalfilter: fix multibit builds
+
+Description:
+the contents of temporalfilter.h should have been using namespace X265\_NS \{\} rather than using namespace x265. This was causing the multibit builds to fail due to multiple definitions of the same symbol.
+
+Signed-off-by: Christopher Degawa ccom@randomderp.com
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/9
