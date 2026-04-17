@@ -1,0 +1,20 @@
+PR #28
+
+Title: Fix libunwind static linking on Android toolchains
+
+Description:
+As well as llvm-mingw with -static-libgcc.
+
+‌
+
+It ends up with
+
+> set\(CMAKE\_C\_IMPLICIT\_LINK\_LIBRARIES "atomic;m;-l:libunwind.a;dl;c;-l:libunwind.a;dl"\)
+
+or
+
+> set\(CMAKE\_CXX\_IMPLICIT\_LINK\_LIBRARIES "windowsapp;windowsapp;ucrt;windowsapp;ucrtapp;c\+\+;mingw32;-l:libunwind.a;moldname;mingwex;mingw32;-l:libunwind.a;moldname;mingwex"\)
+
+‌
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/28
