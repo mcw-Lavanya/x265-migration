@@ -1,0 +1,19 @@
+PR #44
+
+Title: CMake: don't force _WIN32_WINNT by default
+
+Description:
+* CMake: don't define \_WIN32\_WINNT\_WIN7 everywhere
+
+    It's only needed by 2 files and can be handled in the C\+\+ code.
+
+
+* CMake: don't define \_WIN32\_WINNT to Windows 7 by default
+
+    Let the toolchain decide which OS it's targeting or using by default. All modern Windows toolchains \(MSVC, mingw-w64\) default to Windows 10.
+
+
+
+‌
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/44
