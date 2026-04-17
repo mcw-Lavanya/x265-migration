@@ -1,0 +1,10 @@
+PR #17
+
+Title: api: use LoadLibraryExA instead of LoadLibraryA
+
+Description:
+They were introduced in XP but only LoadLibraryExA is allowed in Universal Windows Platform 19H1 builds.
+
+Using LOAD\_LIBRARY\_SEARCH\_DEFAULT\_DIRS is equivalent to the behavior of LoadLibraryA.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/17
