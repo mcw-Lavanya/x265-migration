@@ -1,0 +1,9 @@
+PR #11
+
+Title: Fixed erroneous new line in --force-flush option 1
+
+Description:
+Fixed erroneous new line in --force-flush option 1
+(cli.rst edited online with Bitbucket)
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/11
