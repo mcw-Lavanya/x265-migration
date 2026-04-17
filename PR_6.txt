@@ -1,0 +1,8 @@
+PR #6
+
+Title: fix version tagging
+
+Description:
+fix version tagging
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/6
