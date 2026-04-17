@@ -1,0 +1,8 @@
+PR #30
+
+Title: Fix using internal define in public header
+
+Description:
+Stuff like alpha layer or multilayer encoding is practically unuseable without this, unless you make assumptions and hardcode values.
+
+Original: https://bitbucket.org/multicoreware/x265_git/pull-requests/30
